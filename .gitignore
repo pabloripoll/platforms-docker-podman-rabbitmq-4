@@ -39,21 +39,26 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-### --- Repository --- ###
-
 # Platforms
+/platforms/agent-*
+!platforms/agent-base
 
-# Project Schemas Samples
-/resources/docs/apirest/*
-!/resources/docs/apirest/.gitkeep
+# Project
+/Makefile
+/resources/automation/remote/*
+!/resources/automation/remote/.gitkeep
 /resources/databases/*
 !/resources/databases/.gitkeep
+/services/api-*/*
+!/services/api-*/.gitkeep
+/services/app-*/*
+!/services/app-*/.gitkeep
+/services/website/*
+!/services/website/.gitkeep
+/services/application/*
+!/services/application/.gitkeep
+/services/*-ai/*
+!/services/*-ai/.gitkeep
 
-# API content
-/apirest/*
-!/apirest/.gitkeep
-/webapp/*
-!/webapp/.gitkeep
-
-# Personal developer vault
+# Developer's vault
 /vault

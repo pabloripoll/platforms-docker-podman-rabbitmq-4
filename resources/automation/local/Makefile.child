@@ -1,0 +1,5 @@
+###
+# This Makefile goes inside services repositories or any sub-directory if it is required to execute root manager recipes
+###
+%:
+	@$(MAKE) -C ../.. $@
