@@ -45,29 +45,30 @@ The service container can be easily manage by the `./container/docker-compose.ym
 
 Require environment variables at `./container/.env` *(all are customizable)*:
 ```bash
-COMPOSE_LEAD=myproj                             # <- lead abbreviation or acronym as part of related containers naming rule -------------------------> #
-COMPOSE_CNET=rabbitmq_so                        # <- real main image keys to manage automations for sharing resources -------------------------------> #
-COMPOSE_IMGK=rabbitmq:4-management-alpine       # <- container name to build the service - it is important to set the environment in this variable --> #
-COMPOSE_HOST=127.0.0.1                          # <- machine hostname referrer - not necessary for this project -------------------------------------> #
-COMPOSE_PORT=7502                               # <- local machine port opened for container service ------------------------------------------------> #
-COMPOSE_DATA="./data"                           # <- platform data storage in local -----------------------------------------------------------------> #
-COMPOSE_LOGS="./logs"                           # <- platform logs storage in local -----------------------------------------------------------------> #
-COMPOSE_NAME=mp-rabbitmq-dev                    # <- container name to build the service - it is important to set the environment in this variable --> #
-COMPOSE_CPUS=2.00                               # <- container's maximum CPUs usage to apply by docker-compose - leave it empty for full usage ------> #
-COMPOSE_MEMO=128M                               # <- container's maximum RAM usage to apply by docker-compose ---------------------------------------> #
-COMPOSE_SWAP=256M                               # <- container's RAM swap space in storage executed by automation command ---------------------------> #
-COMPOSE_APP_PORT=7503                           # <- application ui management port -----------------------------------------------------------------> #
-COMPOSE_APP_USER=guest                          # <- application ui management user -----------------------------------------------------------------> #
-COMPOSE_APP_PASS="guest"                        # <- application ui management password -------------------------------------------------------------> #
-COMPOSE_APP_COOKIE="sucured-hash-string"        # <- application security ---------------------------------------------------------------------------> #
-COMPOSE_APP_NODENAME="rabbit@rabbitmq"          # <- application configuration ----------------------------------------------------------------------> #
+COMPOSE_LEAD=myproj                                     # <- lead abbreviation or acronym as part of related containers naming rule -------------------------> #
+COMPOSE_SLUG=dev                                        # <- instance/branch identifier (e.g., dev_a, dev_b) as part of the related containers naming rule --> #
+COMPOSE_CNET=$(COMPOSE_LEAD)-net-$(COMPOSE_SLUG)        # <- useful for networking to connect between containers --------------------------------------------> #
+COMPOSE_IMGK=rabbitmq:4-management-alpine               # <- container name to build the service - it is important to set the environment in this variable --> #
+COMPOSE_HOST=127.0.0.1                                  # <- machine hostname referrer - not necessary for this project -------------------------------------> #
+COMPOSE_PORT=7502                                       # <- local machine port opened for container service ------------------------------------------------> #
+COMPOSE_DATA="./data"                                   # <- platform data storage in local -----------------------------------------------------------------> #
+COMPOSE_LOGS="./logs"                                   # <- platform logs storage in local -----------------------------------------------------------------> #
+COMPOSE_NAME=$(COMPOSE_LEAD)-rabbitmq-$(COMPOSE_SLUG)   # <- container name to build the service - it is important to set the environment in this variable --> #
+COMPOSE_CPUS=2.00                                       # <- container's maximum CPUs usage to apply by docker-compose - leave it empty for full usage ------> #
+COMPOSE_MEMO=128M                                       # <- container's maximum RAM usage to apply by docker-compose ---------------------------------------> #
+COMPOSE_SWAP=256M                                       # <- container's RAM swap space in storage executed by automation command ---------------------------> #
+COMPOSE_APP_PORT=7503                                   # <- application ui management port -----------------------------------------------------------------> #
+COMPOSE_APP_USER=guest                                  # <- application ui management user -----------------------------------------------------------------> #
+COMPOSE_APP_PASS="guest"                                # <- application ui management password -------------------------------------------------------------> #
+COMPOSE_APP_COOKIE="sucured-hash-string"                # <- application security ---------------------------------------------------------------------------> #
+COMPOSE_APP_NODENAME="rabbit@rabbitmq"                  # <- application configuration ----------------------------------------------------------------------> #
 ```
 
 ### Containers Access Modes
 
 - Set the required environment values in `./container/.env` from `./container/.env.example` if no GNU Make will be applied.
 - Set the required configuration files by coping and updating them depending on your project requirements.
-- Container availability by building the container with `docker-composer.yml` in separated configuration layers
+- Container availability by building the container with `docker-compose.yml` in separated configuration layers
     - Stand-alone
         - The container is intended to be published directly and accessed from the host network, typically via `0.0.0.0:<port>`. It does not require a shared Docker network. It is a common setting for local development.
     - Inside a Custom Network

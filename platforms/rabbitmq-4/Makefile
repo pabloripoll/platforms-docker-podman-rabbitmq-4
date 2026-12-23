@@ -17,6 +17,7 @@ include ../../.env
 # Container environment variables
 ENGINE_PLTF := "RABBITMQ 4+"
 ENGINE_LEAD := $(SERVICE_LEAD)
+ENGINE_SLUG := $(SERVICE_SLUG)
 ENGINE_CNET := $(SERVICE_CNET)
 ENGINE_HOST := $(SERVICE_HOST)
 ENGINE_IMGK := rabbitmq:4-management-alpine
@@ -69,6 +70,7 @@ hostcheck: ## shows this project port availability on local machine
 
 env-set: ## sets container .env file
 	@echo "COMPOSE_LEAD=$(ENGINE_LEAD)" > ./container/.env
+	@echo "COMPOSE_SLUG=$(ENGINE_SLUG)" >> container/.env
 	@echo "COMPOSE_CNET=$(ENGINE_CNET)" >> ./container/.env
 	@echo "COMPOSE_IMGK=$(ENGINE_IMGK)" >> ./container/.env
 	@echo "COMPOSE_HOST=$(ENGINE_HOST)" >> ./container/.env
