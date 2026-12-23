@@ -29,7 +29,7 @@
 <br><br>
 
 
-## <a id="repository-objectives"></a>Repositoy Objectives
+## <a id="repository-objectives"></a>Repository Objectives
 
 This repository serves as a multi-engine containerized infrastructure boilerplate designed to streamline local development and remote services for back-end or front-end applications. It provides a set of pre-configured, loosely coupled platform services optimized to work interchangeably with either Docker or Podman.
 
@@ -151,7 +151,7 @@ ENGINE_COMPOSE=$(SUDO) $(ENGINE) compose          # <- targets "docker compose" 
 SERVICE_NAME="PLATFORMS DOCKER"                   # <- this variable will be served for automation terminal outputs -----------------------------------> #
 SERVICE_LEAD=myproj                               # <- lead abbreviation or acronym as part of the related containers naming rule ---------------------> #
 SERVICE_SLUG=dev                                  # <- instance/branch identifier (e.g., dev_a, dev_b) as part of the related containers naming rule --> #
-SERVICE_CNET=$(SERVICE_LEAD)-net-$(SERVICE_SLUG)  # <- network vairiable for container connections between each other when is required ----------------> #
+SERVICE_CNET=$(SERVICE_LEAD)-net-$(SERVICE_SLUG)  # <- network variable for container connections between each other when is required -----------------> #
 SERVICE_HOST=127.0.0.1                            # <- host machine loopback address for isolated networks --------------------------------------------> #
 
 # PLATFORMS...
@@ -232,7 +232,7 @@ $ make help
 
 ⚠️ **Important Setup Requirement:** Core platform components may require independent configuration prior to initialization. Ensure you review the specific setup guidance on each sub-directories platform's `README.md` before starting up the container orchestration layer.
 
-**Remember**: *the `./services/api-rest` and `./services/application` directories name are custimizable for binding the container and local machine.*
+**Remember**: *the `./services/api-rest` and `./services/application` directories name are customizable for binding the container and local machine.*
 
 ### Platforms directories
 
@@ -244,7 +244,7 @@ $ make help
 
 ## <a id="containers-networking"></a>Containers Networking - Access Modes
 
-- Containers availability by building the container with `docker-composer.yml` in separated configuration layers
+- Containers availability by building the container with `docker-compose.yml` in separated configuration layers
     - Stand-alone
         - The container is intended to be published directly and accessed from the host network, typically via `0.0.0.0:<port>`. It does not require a shared Docker network. It is a common setting for local development.
     - Inside a Custom Network
